@@ -19,6 +19,7 @@ public class FoodItems {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	Integer id;
+	
 	String name;
 	Double price;
 	

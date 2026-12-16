@@ -40,4 +40,10 @@ public class RestaurantController {
 		return restService.updateRestaurant(r,id);
 	}
 	
+	@GetMapping("/getRestaurantById/{id}")
+	Restaurant getRestaurantById(@PathVariable Integer id)
+	{
+		return restService.getRestaurantById(id);
+	}
+	
 }

@@ -4,7 +4,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
+import com.vcube.restaurantmanagementservices.exception.RestaurantNotFoundException;
 import com.vcube.restaurantmanagementservices.model.Restaurant;
 import com.vcube.restaurantmanagementservices.repository.RestaurantRepo;
 
@@ -36,5 +38,9 @@ public class RestaurantService {
 		return restRepo.save(rFromDB);
 	}
 	
+	public Restaurant getRestaurantById(Integer id)
+	{
+		return restRepo.findById(id).orElseThrow(()->new RestaurantNotFoundException("Restaurant not found with id: "+ id));
+	}
 	
 }
